@@ -1,71 +1,58 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/powershell
 {
-	"name": "PowerShell",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/powershell:7.4-debian-11",
-	"features": {
-		"ghcr.io/devcontainers/features/common-utils:2": {
-			"installZsh": "true",
-			"username": "vscode",
-			"upgradePackages": "false",
-			"nonFreePackages": "true"
-		},
-		"ghcr.io/devcontainers/features/powershell:1": {},
-		"ghcr.io/devcontainers/features/git:1": {
-			"installGitLfs": true
+    "name": "PowerShell",
+    "image": "mcr.microsoft.com/powershell:7.4-debian-11",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "true",
+            "username": "vscode",
+            "upgradePackages": "false",
+            "nonFreePackages": "true"
+        },
+        "ghcr.io/devcontainers/features/powershell:1": {},
+        "ghcr.io/devcontainers/features/git:1": {
+            "installGitLfs": true
+        },
+        "ghcr.io/jlaundry/devcontainer-features/azure-functions-core-tools:1": {
+			"version": "latest"
 		}
-	},
-
-	"postCreateCommand": "sudo chsh vscode -s \"$(which pwsh)\"",
-
-	// Configure tool-specific properties.
-	"customizations": {
-		// Configure properties specific to VS Code.
-		"vscode": {
-			// Set *default* container specific settings.json values on container create.
-			"settings": {
-				"terminal.integrated.defaultProfile.linux": "pwsh"
-			},
-
-			// Add the IDs of extensions you want installed when the container is created.
-			"extensions": [
-				"ms-vscode.powershell",
-				"github.copilot",
-				"github.copilot-chat",
-				"ms-azuretools.vscode-azureappservice",
-				"ms-azuretools.vscode-azureresourcegroups",
-				"ms-dotnettools.vscode-dotnet-runtime",
-				"ms-vscode.azurecli",
-				"ms-azuretools.azure-dev",
-				"ms-azuretools.vscode-azurefunctions",
-				"ms-azure-devops.azure-pipelines",
-				"ms-azuretools.vscode-azurestorage",
-				"ms-vscode.vscode-node-azure-pack",
-				"azurite.azurite",
-				"ms-azuretools.vscode-bicep",
-				"streetsidesoftware.code-spell-checker",
-				"adpyke.codesnap",
-				"ms-vscode.vscode-copilot-data-analysis",
-				"ms-mssql.data-workspace-vscode",
-				"ms-azuretools.vscode-azure-github-copilot",
-				"eamodio.gitlens",
-				"pkief.material-icon-theme",
-				"christian-kohler.path-intellisense",
-				"esbenp.prettier-vscode"
-			]
-		}
-	},
-
-	"mounts": [
-		"source=${localEnv:HOME}/.gitconfig,target=/root/.gitconfig,type=bind,consistency=cached",
-		"source=${localEnv:HOME}/.git-credentials,target=/root/.git-credentials,type=bind,consistency=cached"
-	],
-	"remoteUser": "root"
-
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
+    },
+    "postCreateCommand": "git config --global --add safe.directory /workspaces/m365-governance",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "pwsh"
+            },
+            "extensions": [
+                "ms-vscode.powershell",
+                "github.copilot",
+                "github.copilot-chat",
+                "ms-azuretools.vscode-azureappservice",
+                "ms-azuretools.vscode-azureresourcegroups",
+                "ms-dotnettools.vscode-dotnet-runtime",
+                "ms-vscode.azurecli",
+                "ms-azuretools.azure-dev",
+                "ms-azuretools.vscode-azurefunctions",
+                "ms-azure-devops.azure-pipelines",
+                "ms-azuretools.vscode-azurestorage",
+                "ms-vscode.vscode-node-azure-pack",
+                "azurite.azurite",
+                "ms-azuretools.vscode-bicep",
+                "streetsidesoftware.code-spell-checker",
+                "adpyke.codesnap",
+                "ms-vscode.vscode-copilot-data-analysis",
+                "ms-mssql.data-workspace-vscode",
+                "ms-azuretools.vscode-azure-github-copilot",
+                "eamodio.gitlens",
+                "pkief.material-icon-theme",
+                "christian-kohler.path-intellisense",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    },
+    "mounts": [
+        // Comment out or remove the .gitconfig mount if it's a directory on the host
+        // "source=${localEnv:HOME}/.gitconfig,target=/root/.gitconfig,type=bind,consistency=cached",
+        "source=${localEnv:HOME}/.git-credentials,target=/root/.git-credentials,type=bind,consistency=cached"
+    ],
+    "remoteUser": "root"
 }
