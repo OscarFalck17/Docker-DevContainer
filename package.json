@@ -1,0 +1,19 @@
+{
+  "name": "docker-devcontainer",
+  "version": "1.0.0",
+  "description": "Project to save and git version my dev container images",
+  "main": "dist/weatherApi.js",
+  "types": "dist/weatherApi.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/example.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
